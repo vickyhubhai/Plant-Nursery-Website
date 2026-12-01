@@ -1,81 +1,89 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search } from 'lucide-react'
-import { ProductCard } from '../components/ProductCard'
-import { products, categories } from '../data/products'
 
-export const Products = () => {
-  const [activeCategory, setActiveCategory] = useState('All')
+import React from "react";
 
-  const filtered =
-    activeCategory === 'All'
-      ? products
-      : products.filter((p) => p.category === activeCategory)
+function Products() {
+  const products = [
+    {
+      name: "Rose Plant",
+      price: "₹150",
+      category: "Flower Plant",
+      image:
+        "https://images.unsplash.com/photo-1494972308805-463bc619d34e"
+    },
+    {
+      name: "Money Plant",
+      price: "₹100",
+      category: "Indoor Plant",
+      image:
+        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+    },
+    {
+      name: "Aloe Vera",
+      price: "₹120",
+      category: "Medicinal Plant",
+      image:
+        "https://images.unsplash.com/photo-1509423350716-97f9360b4e09"
+    },
+    {
+      name: "Fruit Plant",
+      price: "₹250",
+      category: "Fruit Plant",
+      image:
+        "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e"
+    },
+    {
+      name: "Snake Plant",
+      price: "₹180",
+      category: "Indoor Plant",
+      image:
+        "https://images.unsplash.com/photo-1593482892290-f54927ae2b30"
+    },
+    {
+      name: "Green Garden Plant",
+      price: "₹200",
+      category: "Outdoor Plant",
+      image:
+        "https://images.unsplash.com/photo-1485955900006-10f4d324d411"
+    }
+  ];
 
   return (
-    <section id="products" className="bg-cream">
-      <div className="container-premium section-padding">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tighter leading-[1.05] text-ink mb-4 text-balance">
-            Our Plant Collections
-          </h2>
-          <p className="text-lg text-ink/70 max-w-2xl mx-auto leading-relaxed">
-            Real plants, photographed as they grow. Browse by category and
-            explore the details of each one.
-          </p>
-        </motion.div>
+    <section className="products-section">
+      <p className="subtitle">OUR COLLECTION</p>
 
-        <div className="flex flex-col lg:flex-row gap-4 items-center justify-center mb-12">
-          <div className="relative w-full lg:w-72 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-forest-400" />
-            <input
-              type="text"
-              placeholder="Search plants…"
-              className="w-full pl-10 pr-4 py-3 rounded-none border border-forest-200/50 bg-white text-ink focus:outline-none focus:border-forest-500 transition-colors"
-            />
-          </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide w-full lg:w-auto min-w-[260px]">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`whitespace-nowrap px-5 py-2 rounded-none text-sm font-medium transition-colors border ${
-                  activeCategory === cat
-                    ? 'bg-forest-500 text-white border-forest-500'
-                    : 'border-transparent text-ink/60 hover:border-forest-200/40 bg-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
+      <h1>Our <span>Products</span></h1>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filtered.map((product) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 * products.indexOf(product) }}
-            >
-              <ProductCard
-                product={product}
-                onView={(p) => console.log('View Details:', p.name, p.care)}
+      <div className="products-container">
+        {products.map((product, index) => (
+          <div className="product-card" key={index}>
+            <div className="product-image">
+              <img
+                src={product.image}
+                alt={product.name}
               />
-            </motion.div>
-          ))}
-          {filtered.length === 0 && (
-            <div className="col-span-12 text-center py-24">
-              <p className="text-ink/60">No plants found in this category.</p>
             </div>
-          )}
-        </div>
+
+            <div className="product-info">
+              <p>{product.category}</p>
+
+              <h2>{product.name}</h2>
+
+              <h3>{product.price}</h3>
+
+              <button
+                className="product-btn"
+                onClick={() =>
+                  alert(product.name + " selected!")
+                }
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
-  )
+  );
 }
+
+export default Products;
