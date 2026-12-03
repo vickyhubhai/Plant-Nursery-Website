@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# Plant Nursery Website (VerdantHaven Nursery)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive, modern web application for a plant nursery built with **React** and **Vite**, featuring botanical glassmorphism styling, room-light plant filtering, interactive care modals, and modular team architecture. Developed as part of the **Techstrota Web Development Internship (Batch 2)**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Key Features
 
-### `npm start`
+- **7 Curated Plant Categories:** Browse Indoor, Outdoor, Flowering, Succulents & Cactus, Medicinal, Air-Purifying, and Fruit Plants.
+- **Interactive Plant Discovery:** Filter plants by room-light conditions, inspect care requirements in a quick-view modal, and get instant feedback via live toast notifications.
+- **Botanical Glassmorphism UI:** Editorial hero section, fluid animations powered by Motion, and responsive layouts optimized for desktop, tablet, and mobile viewports.
+- **Complete Multi-Page Experience:** Includes Home, About, Products, Services, Gallery, Editorial Gardening Blog, FAQs, and Contact sections.
+- **Accessibility & Discoverability:** Built with semantic HTML5, WCAG 2.2 AA accessibility considerations, and SEO/AEO/GEO-friendly document structure.
+- **Conflict-Free Modular Architecture:** Isolated developer module directories (`src/modules/vicky` and `src/modules/laxman`) backed by a centralized dataset (`src/data/nurseryData.js`).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Framework:** React
+- **Build Tool:** Vite
+- **Routing:** React Router
+- **Styling:** Tailwind CSS (`@tailwindcss/vite`)
+- **Icons & Motion:** Lucide React, Motion
+- **3D & Visual Enhancements:** Three.js (`three`, `@react-three/fiber`, `@react-three/drei`)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```text
+Plant-Nursery-Website/
+├── public/                     # Static public assets and favicons
+├── src/
+│   ├── components/
+│   │   └── common/             # Shared reusable UI components (modals, cards, toasts)
+│   ├── data/
+│   │   └── nurseryData.js      # Centralized dataset for plants, categories, FAQs, and blog posts
+│   ├── modules/
+│   │   ├── vicky/              # Header, Home, CTA, Gallery, FAQs, Contact
+│   │   └── laxman/             # About, Products, Services, Why Choose Us, Footer
+│   ├── App.jsx                 # Application routes and layout wrapper
+│   ├── main.jsx                # React DOM entry point
+│   └── index.css               # Global styles and Tailwind CSS imports
+├── index.html                  # Root HTML entry point for Vite
+├── package.json                # Project dependencies and scripts
+└── vite.config.js              # Vite configuration
